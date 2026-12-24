@@ -5,41 +5,45 @@
 class Teapot < Formula
   desc "Local credential broker for AI agents — holds secrets, runs SSH/SQL/WinRM/HTTP for them"
   homepage "https://github.com/Devalanx/teapot"
-  version "0.1.1"
-  license "MIT"
+  version "0.2.0"
+  license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/Devalanx/teapot/releases/download/v0.1.1/teapot_0.1.1_darwin_amd64.tar.gz"
-      sha256 "c422ccb5d8ecf99062f5acecf1060b4526c27fc97ebd212fec0b8c240da7fd57"
+      url "https://github.com/Devalanx/teapot/releases/download/v0.2.0/teapot_0.2.0_darwin_amd64.tar.gz"
+      sha256 "3f4760fd3669b92022eb5b60b466cf36edcba1f0e3f3ad8b4031c7686c1c4cf0"
 
       define_method(:install) do
         bin.install "teapot"
+        libexec.install "desktop" if File.directory?("desktop")
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/Devalanx/teapot/releases/download/v0.1.1/teapot_0.1.1_darwin_arm64.tar.gz"
-      sha256 "3195e6ca548aa0ffdee25774de58ba747940b5e4444c1d619142171fc8597dff"
+      url "https://github.com/Devalanx/teapot/releases/download/v0.2.0/teapot_0.2.0_darwin_arm64.tar.gz"
+      sha256 "18aabf2b42192a99057ce630cadbc6f6af8021ea7b29efcdb40bfc61f871ad34"
 
       define_method(:install) do
         bin.install "teapot"
+        libexec.install "desktop" if File.directory?("desktop")
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Devalanx/teapot/releases/download/v0.1.1/teapot_0.1.1_linux_amd64.tar.gz"
-      sha256 "d31a4cbe402f5edde9573c3ba044896158141126d0cbf830a1ef92112520d8c8"
+      url "https://github.com/Devalanx/teapot/releases/download/v0.2.0/teapot_0.2.0_linux_amd64.tar.gz"
+      sha256 "49c5a5d87fd48defaefbfa2fec77407a1b241c69266640373e7f7d0cd938e36c"
       define_method(:install) do
         bin.install "teapot"
+        libexec.install "desktop" if File.directory?("desktop")
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Devalanx/teapot/releases/download/v0.1.1/teapot_0.1.1_linux_arm64.tar.gz"
-      sha256 "fa19d7e40b692df3ecede913c18771711ab5272130422b83a56f69a4ebc9431a"
+      url "https://github.com/Devalanx/teapot/releases/download/v0.2.0/teapot_0.2.0_linux_arm64.tar.gz"
+      sha256 "a37bf853f3baa22e0de2bbcb87a019112f1881de4a17ee2cf243d45dbbb1783a"
       define_method(:install) do
         bin.install "teapot"
+        libexec.install "desktop" if File.directory?("desktop")
       end
     end
   end
